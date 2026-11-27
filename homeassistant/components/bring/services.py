@@ -74,7 +74,7 @@ def async_setup_services(hass: HomeAssistant) -> None:
 
         reaction: ReactionType = call.data[ATTR_REACTION]
 
-        if not activity:
+        if not activity or activity.upper() not in ActivityType.__members__:
             raise ServiceValidationError(
                 translation_domain=DOMAIN,
                 translation_key="activity_not_found",
